@@ -1,0 +1,68 @@
+.row-poster-container {
+  position: relative;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: transform 0.3s;
+}
+
+.row-poster-container:hover .row-poster {
+  transform: scale(1.08);
+  z-index: 5;
+}
+
+.row-poster {
+  border-radius: 4px;
+  height: 250px;
+  width: auto;
+  object-fit: cover;
+  display: block;
+}
+
+/* Overlay with title and year */
+.row-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(0deg, rgba(0,0,0,0.8), transparent);
+  color: #fff;
+  padding: 5px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-size: 14px;
+  border-radius: 0 0 4px 4px;
+}
+
+.row-poster-container:hover .row-overlay {
+  opacity: 1;
+}
+
+/* Animated +My List button */
+.add-to-list-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 10;
+  background-color: rgba(51, 51, 51, 0.85);
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0; /* hidden by default */
+  transform: translateY(-10px); /* slide from top */
+  transition: all 0.3s ease;
+}
+
+.row-poster-container:hover .add-to-list-btn {
+  opacity: 1;
+  transform: translateY(0) scale(1.05);
+  background-color: #e50914; /* Netflix red */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.7);
+}
